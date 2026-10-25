@@ -1,0 +1,179 @@
+{
+  "meta": {
+    "version": "1.1.0",
+    "exportedAt": "2026-10-22T18:16:17.727Z",
+    "exportedUsing": "Requestly API Client"
+  },
+  "records": [
+    {
+      "id": "da00d437-29c1-4113-a7ac-b9a6062ea0c6",
+      "name": "FastAPI ST",
+      "description": "",
+      "type": "collection",
+      "parentId": null,
+      "deleted": false,
+      "data": {
+        "auth": {
+          "type": "inherit"
+        },
+        "overriddenSecrets": [],
+        "overrideSalt": ""
+      },
+      "rank": null
+    },
+    {
+      "id": "2476b100-7d84-4fb3-a882-b1cc90e2ae2a",
+      "name": "get students",
+      "description": "",
+      "type": "api",
+      "parentId": "da00d437-29c1-4113-a7ac-b9a6062ea0c6",
+      "deleted": false,
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://127.0.0.1:8000/student/add",
+          "overriddenSecrets": [],
+          "overrideSalt": "",
+          "method": "GET",
+          "headers": [],
+          "queryParams": [],
+          "pathVariables": [],
+          "body": {
+            "contentType": "none"
+          },
+          "contentType": "none"
+        },
+        "auth": {
+          "type": "inherit"
+        }
+      },
+      "rank": "aa"
+    },
+    {
+      "id": "3d99c7e1-5e30-4777-81d1-78d1033f5c70",
+      "name": "add student",
+      "description": "",
+      "type": "api",
+      "parentId": "da00d437-29c1-4113-a7ac-b9a6062ea0c6",
+      "deleted": false,
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://127.0.0.1:8000/student/add",
+          "overriddenSecrets": [],
+          "overrideSalt": "",
+          "method": "POST",
+          "headers": [
+            {
+              "id": 1792403868012007,
+              "key": "authorization",
+              "value": "jwt eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOjEsInVzZXJuYW1lIjoicmFqYWF0MSIsImV4cCI6MTc5MjY3MDQ0OS44MDI4NjJ9.8Gut0leVI8pn6RFSlbk8vLGcKGoQjCwb9Mb_i7wU9Cg",
+              "isEnabled": true,
+              "description": "",
+              "dataType": "string"
+            }
+          ],
+          "queryParams": [],
+          "pathVariables": [],
+          "body": {
+            "contentType": "raw",
+            "raw": "{\n  \"name\":\"Raj 21\",\n  \"section\":\"11B\",\n  \"age\":16,\n  \"is_regular\":false,\n  \"teacher_id\":5\n}",
+            "rawContentType": "application/json"
+          },
+          "contentType": "none"
+        },
+        "auth": {
+          "type": "inherit"
+        }
+      },
+      "rank": null
+    },
+    {
+      "id": "21322702-09ef-493b-9240-bc60613784db",
+      "name": "get_one_student",
+      "description": "",
+      "type": "api",
+      "parentId": "da00d437-29c1-4113-a7ac-b9a6062ea0c6",
+      "deleted": false,
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://127.0.0.1:8000/student/70",
+          "overriddenSecrets": [],
+          "overrideSalt": "",
+          "method": "GET",
+          "headers": [],
+          "queryParams": [],
+          "pathVariables": [],
+          "body": {
+            "contentType": "none"
+          },
+          "contentType": "none"
+        },
+        "auth": {
+          "type": "inherit"
+        }
+      },
+      "rank": null
+    },
+    {
+      "id": "210eb738-882f-4e4b-972c-2464c1b86563",
+      "name": "update_student",
+      "description": "",
+      "type": "api",
+      "parentId": "da00d437-29c1-4113-a7ac-b9a6062ea0c6",
+      "deleted": false,
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://127.0.0.1:8000/student/update/2",
+          "overriddenSecrets": [],
+          "overrideSalt": "",
+          "method": "PUT",
+          "headers": [],
+          "queryParams": [],
+          "pathVariables": [],
+          "body": {
+            "contentType": "raw",
+            "raw": "{\n  \"name\":\"Raj 5\",\n  \"section\":\"12B\",\n  \"age\":18,\n  // \"is_regular\":false,\n}",
+            "rawContentType": "application/json"
+          },
+          "contentType": "none"
+        },
+        "auth": {
+          "type": "inherit"
+        }
+      },
+      "rank": null
+    },
+    {
+      "id": "0fca346d-92d6-4e92-b353-d7fa63869f75",
+      "name": "delete student",
+      "type": "api",
+      "parentId": "da00d437-29c1-4113-a7ac-b9a6062ea0c6",
+      "deleted": false,
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://127.0.0.1:8000/student/delete/70",
+          "overriddenSecrets": [],
+          "overrideSalt": "",
+          "method": "DELETE",
+          "headers": [],
+          "queryParams": [],
+          "pathVariables": [],
+          "body": {
+            "contentType": "none"
+          },
+          "contentType": "none"
+        },
+        "auth": {
+          "type": "inherit"
+        }
+      },
+      "rank": "av"
+    }
+  ],
+  "environments": [],
+  "packages": []
+}

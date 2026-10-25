@@ -1,0 +1,144 @@
+Project:
+
+start the server: `fastapi dev src\my_fastapi_app\main.py`
+
+
+
+
+Steps: 
+    Step 1: Create folder structure.
+        - create .env folder in root folder (parallel to venv or src).
+        - jitne bhi un sabko alag store karo (mainly jitne db collections wo sab)
+        - utils parallel to main.py
+        - "__init__.py -> tells that it is a package/module.
+    step 2: files inside user
+        - controller.py -> main complex logic is written here
+        - models.py -> helps us to connect DB (define DB tables)
+        - router.py -> routes are defined. 
+        - dtos.py -> Data Transfer Objets -> to validate the data coming to this.
+        - "__init__.py -> tells that it is a package/module.
+    step 3: utils folder
+        - init file
+        - db.py -> configure connections
+        - constant.py -> all constant values
+        - helpers.py -> helper functions
+    step 4: Connect with postgres DB using sqlalchem.
+        - Install postgresql.
+        - install sqlalchamy & `uv add psycopg`, uv add "psycopg[binary]"
+        - `uv add pydantic-settings` inside env folder. (env variable ko lane ke liye) -> To configure env vars
+            - DB_CONNECTION="postgresql://username:pass@localhost:5432/db_name" in env file
+            - Open pgadmin in pc > Servers > add pass (Raja@123) > click on DB name (Direct in server folder) > Right click > properties > connection > There we will get all the details. 
+    sep 4: Load ENV file
+        - create settings.py in utils folder
+    step 5: Configure DB
+        - install : `uv add sqlalchemy`
+        - db.py > create session for it
+        - connect Base of db.py into main.py.
+
+    step 6: Models create
+        - Model tells about a table's schema. 
+
+    step 7: POST endpoint 
+        - router.py -> 
+        - controller.py -> all main logic is written here.
+        - check "http://127.0.0.1:8000/student/add" with POSt in Requestly.
+        - Body > raw > JSON. 
+        ID will be auto increment
+        - But before giving this body content to backend APi, we need to check and we do it in dtos.py
+        - We need db to make changes in db. we need db func from db.py in routers.
+
+    step 8: GET endpoint
+        - fetch all
+        - fetch with id.
+
+        - Update wale me sirf
+            {
+                "name":"Raj 3"
+            }
+
+            nahi send kar sakte. sare send karne honge
+
+    Step 9: Production level improvements
+        - Delete endpoint return None. 
+        - We send status code
+        - Go to routers file and there fastapi provide status. 
+        - response mode attached.
+        - type define for db as well
+
+
+app 2:
+    Authentication
+        Register user with details 
+            - save hashed pass
+        Login user and return JWT token
+        Send token in frontend and sent with req in heraders. 
+        validate token and check the authority.
+
+    step 10: User Regstration
+        - Here we will make teachers with accounts
+        - Define Model -> dtos -> Controller -> Router -> connect to main.py
+        - install `uv add "pwdlib[argon2]" pyjwt python-multipart`
+
+    step 11: Toekns with APi
+        - Token ko ham {body, query params, path params} me nahi bhejte hai. 
+        - Token ham Headers me bhejte hai.
+        - get ka use krte hai as nothing is in body. 
+        - Headers me 
+            key                     values
+            Authorization        jwt <token without any quotes>
+        
+    step 12: route protections. (Dependency Injection )
+        - protect task routes with Authentication 
+        - Like unauthorized user can not access task or update task.
+        - Iske liye Ham dependency function ka use krte hai. Like DB ko connect karna dependency banaya. Similarly kya ham is_auth ko bhi dependency bana sakte hai (as a dependency injection).
+        - ham is_auth wale ko controller se helper me le jayenge
+
+        - Deps me hi agar error aati hai to wo automatically return kr dega.
+        - we can define these in most of the tasks. 
+         
+app 3: 
+    Mappings:
+
+    DB relationships:
+        - 1. One to One
+        - 2. One to many
+        - 3. Many to many 
+    
+    step 13: Alembic install and migrate table
+        ==> """Base.metadata.create_all(engine)""" sirf ek baar run hota hai and dubara wo same name se nayi table nahi banata so if we want to add any new col or delete one. Then not possible. So to do this we need this tool.
+        - `uv add alembic` then `uv run alembic init migrations`
+            - Open 'alembic.ini' file and we need to give 'sqlalchemy.url' as our db's url. 
+            - we can set that db url in env file and then use here.
+            - so, env se pull krne ka tarika hai 'env.py' file in migrations folder.
+        - Then in migrations/env.py, point it at your app's Base.metadata and read DATABASE_URL from env. After each model change:
+        
+        - `uv run alembic revision --autogenerate -m "add users_id task table"`  --> implement new changes in table (it will create a version of db changes in migrations/versions)
+        - `uv run alembic upgrade head`  --> implement these changes in our main table
+
+        - Now if we make any changes in table then only last 2 commands are the ones we need to run.
+
+        - Key tip (no need for us right now): Alembic's runner is synchronous, so you need a sync driver (psycopg2-binary or psycopg) installed alongside asyncpg for your async app code. 
+
+    step 14: attach teacher_id 
+        - Right now all new col entries will be null. 
+        - So, question is how to add teacher_id in user table.
+            - 1. We can send teacher_id whenever create_student is called in payload (body). 
+                - drawback -> People can manually change id's and assign some tasks for other user_id's. 
+                - so, we can just take user.id  as we are making dependency on "is_authenticated".
+        - Ab hame headers me token send krna hoga then only we can see results.
+
+    step 15: user can see only his/her task not all.
+
+    step 16: Add auhorization in update and deletion. 
+
+    step 17: Send Emails 
+        - We can take reference "https://sabuhish.github.io/fastapi-mail/"
+        - `uv add fastapi-mail`
+        - now create helper function, so create file 'mail.py' in utils.
+        - go to teacher's controller and 'register' me add kr denge
+        - send mail is async function so controller and router ko async banana hoga.
+
+    step 18: Background tasks:
+        - Right now there are few tasks that takes time. 
+        - Like email send also takes time, So we want these to run in the background. 
+        - inside the router.py file we make background task.

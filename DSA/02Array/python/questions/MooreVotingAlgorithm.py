@@ -57,7 +57,7 @@ def optimalSol(arr):
     
     if (count > 0):
         ele_cnt = 0
-        for num in arr: # this step is not neded when say thata element exist.
+        for num in arr: # this step is not neded when say that a element exist.
             if (num == element):
                 ele_cnt += 1
         if (ele_cnt > (n//2)):

@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "version": "1.1.0",
+    "exportedAt": "2026-10-22T18:17:12.418Z",
+    "exportedUsing": "Requestly API Client"
+  },
+  "records": [
+    {
+      "id": "5c5a9345-44ae-47c5-b284-00e3e3bdc1f8",
+      "name": "FastAPI Teacher",
+      "description": "",
+      "type": "collection",
+      "parentId": null,
+      "deleted": false,
+      "data": {
+        "auth": {
+          "type": "inherit"
+        },
+        "overriddenSecrets": [],
+        "overrideSalt": ""
+      },
+      "rank": null
+    },
+    {
+      "id": "2189de1c-77d9-410f-8391-7d5781fa0c99",
+      "name": "Teacher Register",
+      "description": "",
+      "type": "api",
+      "parentId": "5c5a9345-44ae-47c5-b284-00e3e3bdc1f8",
+      "deleted": false,
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://127.0.0.1:8000/teacher/register",
+          "overriddenSecrets": [],
+          "overrideSalt": "",
+          "method": "POST",
+          "headers": [],
+          "queryParams": [],
+          "pathVariables": [],
+          "body": {
+            "contentType": "raw",
+            "raw": "{\n  \"name\":\"Rajaa T3\",\n  \"username\":\"rajaat3\",\n  \"password\":\"1234\",\n  \"email\":\"rajaat3@email.com\",\n  \"homeroom_class\":\"\",\n  \"is_mentor\":false\n}",
+            "rawContentType": "application/json"
+          },
+          "contentType": "none"
+        },
+        "auth": {
+          "type": "inherit"
+        }
+      },
+      "rank": null
+    },
+    {
+      "id": "ceb34419-d224-4f33-b3d3-57a7d4caadaa",
+      "name": "Teacher Login",
+      "type": "api",
+      "parentId": "5c5a9345-44ae-47c5-b284-00e3e3bdc1f8",
+      "deleted": false,
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://127.0.0.1:8000/teacher/login",
+          "overriddenSecrets": [],
+          "overrideSalt": "",
+          "method": "POST",
+          "headers": [],
+          "queryParams": [],
+          "pathVariables": [],
+          "body": {
+            "contentType": "raw",
+            "raw": "{\n  \"username\":\"rajaat1\",\n  \"password\":\"123\",\n}",
+            "rawContentType": "application/json"
+          },
+          "contentType": "none"
+        },
+        "auth": {
+          "type": "inherit"
+        }
+      },
+      "rank": null
+    },
+    {
+      "id": "62b43742-02aa-49d4-8626-b73b06d69e14",
+      "name": "is Auth Teacher",
+      "type": "api",
+      "parentId": "5c5a9345-44ae-47c5-b284-00e3e3bdc1f8",
+      "deleted": false,
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://127.0.0.1:8000/teacher/is_auth",
+          "overriddenSecrets": [],
+          "overrideSalt": "",
+          "method": "GET",
+          "headers": [
+            {
+              "id": 1792574554866026,
+              "key": "Authorization",
+              "value": "jwt eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOjEsInVzZXJuYW1lIjoicmFqYWF0MSIsImV4cCI6MTc5MjY2ODQ5NC45Mjk1NjR9.J6LhM7f8tYA-KHGSAOdcsMJ9gsVZJ5eqqoBt1UwnsF0",
+              "isEnabled": true,
+              "description": "",
+              "dataType": "string"
+            },
+            {
+              "id": 1792668152817034,
+              "key": "Authorization",
+              "value": "jwt <token>",
+              "isEnabled": false,
+              "description": "",
+              "dataType": "string"
+            }
+          ],
+          "queryParams": [],
+          "pathVariables": [],
+          "body": {
+            "contentType": "raw",
+            "raw": "",
+            "rawContentType": "application/json"
+          },
+          "contentType": "none"
+        },
+        "auth": {
+          "type": "inherit"
+        }
+      },
+      "rank": "av"
+    }
+  ],
+  "environments": [],
+  "packages": []
+}
